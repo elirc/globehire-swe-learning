@@ -1,6 +1,6 @@
+using GlobeHire.Api.Concurrency;
 using GlobeHire.Application.HireCases;
 using GlobeHire.Contracts.V1.HireCases;
-using GlobeHire.Domain.Common;
 using GlobeHire.Domain.HireCases;
 using Microsoft.AspNetCore.Mvc;
 
@@ -58,7 +58,7 @@ internal static class HireCaseEndpoints
             clientId,
             id,
             taskCode,
-            ParseVersion(ifMatch),
+            VersionPrecondition.Parse(ifMatch),
             cancellationToken).ConfigureAwait(false);
         return Respond(hireCase, context);
     }
@@ -74,7 +74,7 @@ internal static class HireCaseEndpoints
         var hireCase = await handler.SubmitAsync(
             clientId,
             id,
-            ParseVersion(ifMatch),
+            VersionPrecondition.Parse(ifMatch),
             cancellationToken).ConfigureAwait(false);
         return Respond(hireCase, context);
     }
@@ -88,16 +88,6 @@ internal static class HireCaseEndpoints
 
         context.Response.Headers.ETag = $"\"{hireCase.Version}\"";
         return TypedResults.Ok(ToResponse(hireCase));
-    }
-
-    private static int ParseVersion(string? ifMatch)
-    {
-        if (!int.TryParse(ifMatch?.Trim('"'), out var version))
-        {
-            throw new BusinessRuleViolationException("concurrency.if_match_required", "A numeric If-Match ETag is required.");
-        }
-
-        return version;
     }
 
     private static HireCaseResponse ToResponse(HireCase hireCase) =>

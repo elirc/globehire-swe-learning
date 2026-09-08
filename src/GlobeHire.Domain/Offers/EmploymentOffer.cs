@@ -48,6 +48,12 @@ public sealed class EmploymentOffer
     public void Approve(ApprovalRole role, string? actorId, int expectedVersion, DateTimeOffset now)
     {
         EnsureVersion(expectedVersion);
+        // Enum values can originate from casts or numeric JSON input, not only named members.
+        if (!Enum.IsDefined(role))
+        {
+            throw new BusinessRuleViolationException("approval.role_invalid", "Approval role is invalid.");
+        }
+
         if (Status != OfferStatus.AwaitingApprovals)
         {
             throw new BusinessRuleViolationException("offer.not_approvable", "Offer is no longer awaiting approvals.");

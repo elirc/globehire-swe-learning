@@ -1,3 +1,4 @@
+using GlobeHire.Api.Concurrency;
 using GlobeHire.Application.Offers;
 using GlobeHire.Contracts.V1.Offers;
 using GlobeHire.Domain.Common;
@@ -29,13 +30,13 @@ internal static class OfferEndpoints
         string clientId, Guid id, ApproveOfferRequest request, [FromHeader(Name = "If-Match")] string? ifMatch,
         OfferHandler handler, HttpContext context, CancellationToken cancellationToken)
     {
-        if (!Enum.TryParse<ApprovalRole>(request.Role, true, out var role))
+        if (!Enum.TryParse<ApprovalRole>(request.Role, true, out var role) || !Enum.IsDefined(role))
         {
             throw new BusinessRuleViolationException("approval.role_invalid", "Approval role is invalid.");
         }
 
         var offer = await handler.ApproveAsync(
-            clientId, id, role, request.ActorId, Version(ifMatch), cancellationToken).ConfigureAwait(false);
+            clientId, id, role, request.ActorId, VersionPrecondition.Parse(ifMatch), cancellationToken).ConfigureAwait(false);
         return Respond(offer, context);
     }
 
@@ -44,13 +45,9 @@ internal static class OfferEndpoints
         OfferHandler handler, HttpContext context, CancellationToken cancellationToken)
     {
         var offer = await handler.IssueAsync(
-            clientId, id, request.TemplateKey, Version(ifMatch), cancellationToken).ConfigureAwait(false);
+            clientId, id, request.TemplateKey, VersionPrecondition.Parse(ifMatch), cancellationToken).ConfigureAwait(false);
         return Respond(offer, context);
     }
-
-    private static int Version(string? value) => int.TryParse(value?.Trim('"'), out var version)
-        ? version
-        : throw new BusinessRuleViolationException("concurrency.if_match_required", "A numeric If-Match ETag is required.");
 
     private static IResult Respond(EmploymentOffer? offer, HttpContext context, bool created = false)
     {

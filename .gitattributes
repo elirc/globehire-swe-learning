@@ -1,0 +1,3 @@
+# Keep C# checkouts consistent with .editorconfig, including Windows autocrlf users.
+*.cs text eol=lf
+*.csx text eol=lf

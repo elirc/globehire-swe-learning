@@ -7,6 +7,26 @@ namespace GlobeHire.Domain.Tests.Offers;
 
 public sealed class EmploymentOfferTests
 {
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(99)]
+    public void UndefinedApprovalRole_IsRejectedWithoutChangingOffer(int role)
+    {
+        var offer = CreateOffer();
+
+        var exception = Assert.Throws<BusinessRuleViolationException>(
+            () => offer.Approve((ApprovalRole)role, "reviewer-1", 1, DateTimeOffset.UtcNow));
+
+        Assert.Equal("approval.role_invalid", exception.Code);
+        Assert.Empty(offer.Approvals);
+        Assert.Equal(1, offer.Version);
+        Assert.Equal(OfferStatus.AwaitingApprovals, offer.Status);
+
+        offer.Approve(ApprovalRole.Finance, "reviewer-1", 1, DateTimeOffset.UtcNow);
+        Assert.Single(offer.Approvals);
+        Assert.Equal(2, offer.Version);
+    }
+
     [Fact]
     public void IssueBeforeApprovals_IsRejected()
     {
