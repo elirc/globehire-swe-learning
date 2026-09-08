@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>GlobeHire · Engineering learning studio</title>
+  <link rel="stylesheet" href="studio.css">
+  <script src="practice.js" defer></script>
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to learning plan</a>
+  <header class="masthead">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">G</span> GlobeHire <span class="brand-label">/ learning studio</span></a>
+    <nav aria-label="Main"><a href="#session">Start here</a><a href="#path">Your path</a><a href="#library">Library</a><a href="#notebook">Notebook</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">THE ENGINEERING PRACTICE</p>
+        <h1 id="hero-title">Understand the code.<br><em>Build your confidence.</em></h1>
+        <p class="intro">Start with one C# method and one small test. Build toward owning features, explaining design choices, and helping a team deliver safely.</p>
+        <div class="hero-actions"><a class="button primary" href="#session">Start a guided session <span aria-hidden="true">↗</span></a><a class="text-link" href="foundations/00-start-here.md">Your first five sessions →</a></div>
+      </div>
+      <aside class="progress-card" aria-label="Learning progress">
+        <p class="eyebrow">YOUR EVIDENCE, NOT A TITLE</p>
+        <p class="progress-number"><span id="completed-count">0</span><span class="progress-total"> / <span id="checkpoint-total">20</span></span></p>
+        <p>practice checkpoints recorded</p>
+        <progress id="overall-progress" value="0" max="20" aria-label="Completed practice checkpoints"></progress>
+        <p id="next-step" class="next-step">Start by reading one C# method and predicting its result.</p>
+        <p class="fine-print">Progress and notes stay in this browser. Export a backup before switching devices or clearing browser data.</p>
+      </aside>
+    </section>
+    <noscript><p class="notice">Enable JavaScript to use search, checklists, and notes. All learning materials are also linked in the <a href="README.md">Markdown guide</a>.</p></noscript>
+    <p id="storage-status" class="notice" role="status" hidden></p>
+    <section id="session" class="section" aria-labelledby="session-heading">
+      <div class="section-heading"><div><p class="eyebrow">START SMALL / LEARN BY DOING</p><h2 id="session-heading">One useful session today</h2></div><div><label for="session-choice">Choose your practice</label><select id="session-choice"><option value="reading">Read C# · beginner</option><option value="testing">Write a basic test</option><option value="feature">Own a small feature</option><option value="depth">Reason about system failures</option></select></div></div>
+      <div class="session-plan"><div><p id="session-duration" class="eyebrow"></p><h3 id="session-title"></h3><ol id="session-steps"></ol><a id="session-guide" class="button primary" href="foundations/01-csharp-in-this-repo.md">Open the guided lesson →</a></div><aside><h3>What to save</h3><p>Keep your prediction, the result, and the part you needed help with. A corrected mistake is useful evidence.</p><button id="session-note" class="button" type="button">Add session prompts to notebook</button><p id="session-note-status" class="fine-print" role="status"></p><p class="fine-print">Start with guidance. Try a nearby example alone before calling the skill independent.</p></aside></div>
+      <h3 class="practice-heading">Predict first. Then check your reasoning.</h3>
+      <p class="section-intro">These small checks explain the code; they do not run C# or award mastery. Use a hint when stuck, then try the transfer exercise.</p>
+      <div id="knowledge-checks" class="knowledge-checks"></div>
+    </section>
+    <section id="path" class="section" aria-labelledby="path-title">
+      <div class="section-heading"><div><p class="eyebrow">01 / PRACTISE WITH INTENT</p><h2 id="path-title">Your growth path</h2></div><a class="text-link" href="curriculum/roadmap.md">Open the full roadmap →</a></div>
+      <p class="section-intro">Start at “Read code and write a test.” For each checkpoint, record what you did and the help you used before checking it. Reading alone is a starting point; independent practice comes next.</p>
+      <p id="evidence-status" class="fine-print" role="status"></p>
+      <div id="stages" class="stages"></div>
+    </section>
+    <section id="library" class="section" aria-labelledby="library-title">
+      <div class="section-heading"><div><p class="eyebrow">02 / UNDERSTAND THE WHY</p><h2 id="library-title">Engineering library</h2></div><span id="resource-count" class="count" role="status"></span></div>
+      <div class="library-controls"><div class="search-field"><label for="search">Search within the selected collection</label><input id="search" type="search" placeholder="Try C#, tests, or HTTP…" autocomplete="off"></div><div class="filter-field"><label for="category">Collection</label><select id="category"><option value="Foundations">Start here · foundations</option><option value="all">All collections</option><option value="Curriculum">Curriculum</option><option value="Engineering">Engineering notes</option><option value="Sprint">Original sprints</option><option value="Reference">Project references</option></select></div></div>
+      <div id="resources" class="resources"></div>
+      <p id="empty-state" class="notice" hidden>No matches. Try a broader topic or choose all collections.</p>
+    </section>
+    <section id="notebook" class="section notebook" aria-labelledby="notebook-title">
+      <div><p class="eyebrow">03 / MAKE YOUR THINKING VISIBLE</p><h2 id="notebook-title">Your engineering notebook</h2><p>Capture a prediction before touching code. Afterwards, record what the test proved, the tradeoff you made, and the question you still cannot answer.</p><a class="text-link" href="curriculum/review-and-reflection.md">Review prompts & templates →</a><p class="fine-print">This is a personal study aid. Notes are stored as plain text in your browser and backups.</p></div>
+      <div class="notes-editor"><label for="notes">Session notes and evidence links</label><textarea id="notes" rows="12" maxlength="100000" placeholder="Today’s question:
+My prediction:
+Code or test I changed:
+What the evidence showed:
+Tradeoff and rejected alternative:
+Next experiment:"></textarea><p id="save-status" class="fine-print" role="status">Ready for your first note.</p><div class="backup-actions"><button id="export" class="button" type="button">Export progress & notes</button><button id="import" class="button" type="button">Import backup</button><input id="import-file" type="file" accept="application/json,.json" hidden></div><p id="backup-status" class="fine-print" role="status"></p></div>
+    </section>
+    <section class="closing-note"><span class="eyebrow">A USEFUL DEFINITION OF PROGRESS</span><p>You can explain a failure, make a safe change, and show why it is safe. A checked box is a reminder to collect that evidence.</p></section>
+  </main>
+  <footer><span>GlobeHire · Astra learning companion</span><a href="UPSKILLING-REVIEW.md">Learning review & improvements</a><a href="README.md">How to use this course</a><a href="../docs/quality/PRODUCTION-READINESS.md">Current system limits</a></footer>
+</body>
+</html>

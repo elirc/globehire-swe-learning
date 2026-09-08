@@ -1,5 +1,9 @@
 # Learner guide
 
+**Need help reading C# or writing basic tests? Start with [your first five sessions](astra%20docs/foundations/00-start-here.md).** Read one method, predict its result, write a one-assertion test, explain a failure, and try a nearby case without the answer. Use [graduated feature tickets](astra%20docs/curriculum/feature-tickets.md) after the basics; the advanced labs and capstones now have explicit prerequisites.
+
+For a structured path from junior execution to independent delivery and senior engineering judgment, start with the [Astra companion](astra%20docs/README.md). Use its [skills assessment](astra%20docs/curriculum/skills-assessment.md), [practice labs](astra%20docs/curriculum/practice-labs.md), and [local learning studio](astra%20docs/index.html) alongside the original sprints below. The [setup guide](astra%20docs/SETUP.md) helps you run the app and choose a first experiment.
+
 Study each sprint as a decision trail rather than reading only the final code.
 
 1. Read the milestone and stakeholder issue to understand the outcome and constraints.

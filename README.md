@@ -6,6 +6,10 @@ It is an original educational project inspired by publicly described industry wo
 
 ## What you will learn
 
+**New to C# or testing?** Begin with [five guided sessions](astra%20docs/foundations/00-start-here.md), then follow the [beginner-to-independent roadmap](astra%20docs/curriculum/roadmap.md). The [learning studio](astra%20docs/index.html) starts with reading a method and writing a small test, with hints, answer explanations, and records of the help you used.
+
+For a deeper junior-to-mid/senior practice path, open the **[Astra learning studio](astra%20docs/index.html)** or its [Markdown guide](astra%20docs/README.md). It adds a skills assessment, staged roadmap, engineering chapters, hands-on labs, capstone guidance, and a local notebook with progress backups. See the [change report](astra%20docs/CHANGE-REPORT.md) for implementation and validation details.
+
 - model money, dates, policies, approvals, and lifecycle state machines independently of ASP.NET Core;
 - keep HTTP contracts versioned and separate from domain and persistence shapes;
 - design tenant-bound ports, idempotency, optimistic concurrency, outbox/webhook identities, and partial-failure results;
