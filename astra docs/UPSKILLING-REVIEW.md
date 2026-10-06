@@ -1,5 +1,7 @@
 # Upskilling review: beginner to independent engineer
 
+> **Status note (2026-10-06):** frozen record of the learning-only pass (committed 2026-09-08), kept as written. Re-checked: `studio.js` defines five stages with twenty checkpoint IDs, and its catalog holds 28 listed resources plus 15 generated sprint entries (43). The `Multiply_ByTwo_ReturnsDoubleAmount` example is a test you write by following `foundations/02-debugging-and-first-test.md`; it is not in `tests/`. The SQLite run in the validation table is not reproducible from the repository alone, because no SQLite binary ships with it.
+
 ## Learner and scope
 
 The learner clarified: **“I need help reading C# and writing basic tests.”** This pass is exclusively about improving learning. It changes the study experience, explanations, exercises, and progression. No application backend, domain behavior, package, or C# test implementation was changed in this pass.

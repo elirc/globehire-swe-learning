@@ -34,6 +34,8 @@ Legal:   acquire lock → see v2 → reject expected v1 → release
 
 [OfferConcurrencyTests](../../tests/GlobeHire.Application.Tests/Offers/OfferConcurrencyTests.cs) checks that one mutation succeeds and one receives `concurrency.version_mismatch`. If you move the version check outside the protected mutation, both readers may see version 1 and the intended guarantee disappears.
 
+Hire cases do not use this pattern. `ChangeHireCaseHandler` (`src/GlobeHire.Application/HireCases/HireCaseUseCases.cs`) calls `FindAsync`, which releases `InMemoryHireCaseRepository`'s lock on return, and then calls `CompleteTask` or `SubmitForReview` on the shared object with no lock held. Two task completions that both send `If-Match: "1"` can both pass `EnsureVersion` before either increments, and both tasks are recorded. This is the same defect that `docs/quality/FLAW-HARVEST.md` (row 4) repaired for offers in Sprint 14; it was never harvested for hire cases, and no test races two hire-case writers. Moving the mutation into a `MutateAsync`-style port and copying `OfferConcurrencyTests` would close it.
+
 The `If-Match` value communicates the expected version at the API boundary. Inspect the current parser and tests for accepted syntax and invalid values. The repository's business-rule exception handling maps these failures through the app's error contract; do not assume a particular HTTP precondition status solely from the header name.
 
 ## The lock has a boundary

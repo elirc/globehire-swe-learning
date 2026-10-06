@@ -27,7 +27,7 @@ Fifteen milestones, roughly four issues per sprint, ordered commits, many inline
 
 - `Program.cs` is becoming a composition inventory. Move registrations into feature-owned extension methods only when merge conflicts or navigation cost become recurring problems.
 - The in-memory repositories are useful test and demo adapters, not a persistence architecture. Do not build transaction abstractions around them; implement a durable adapter and its transaction/outbox boundary together.
-- Repeated ETag parsing, tenant-route conventions, and validation responses may justify tiny shared helpers. They do not justify a new internal framework.
+- Repeated ETag parsing, tenant-route conventions, and validation responses may justify tiny shared helpers. They do not justify a new internal framework. (Update, September 2026: the ETag case happened. The two duplicated endpoint-local parsers both accepted malformed values such as `-1` and `""1""`, and were replaced by one 27-line `src/GlobeHire.Api/Concurrency/VersionPrecondition.cs`, a static method with no interface or registration. That is the intended size of such a helper.)
 - Interface count should grow only from a use case that needs substitution, isolation, or a transaction boundary. Do not create an interface for every class.
 - Contractor, payroll, people operations, compliance, bulk, and integration models demonstrate breadth. A real MVP should prioritize the few workflows with validated customer value rather than implementing the whole catalog.
 

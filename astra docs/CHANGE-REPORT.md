@@ -1,5 +1,7 @@
 # Astra improvement report
 
+> **Status note (2026-10-06):** this is a frozen record of the 2026-09-07 session, kept as written. Re-checked against the current tree: the 82-case breakdown (Domain 45, Application 4, API 30, Architecture 3) still matches the `[Fact]`/`[InlineData]` count in `tests/`, and the four `VersionPrecondition.Parse` call sites and both `Enum.IsDefined` guards are present. The studio figures below (sixteen checkpoints, 37 resources) were superseded by the later [upskilling review](UPSKILLING-REVIEW.md); the studio now has twenty checkpoints and 43 resources. `check-docs.py` needs a Python 3 interpreter, and `verify-studio.cjs` needs Playwright. Neither ships with the repository.
+
 This records the original enhancement and its checks. The later [upskilling review](UPSKILLING-REVIEW.md) revises the learning path for a beginner who needs help reading C# and writing tests; use that report for the current companion's behavior.
 
 Date: 2026-09-07. Scope: make this C#/.NET teaching repository more useful for progressing from junior implementation skills to independent feature delivery and senior engineering judgment.
